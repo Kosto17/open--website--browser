@@ -1,0 +1,364 @@
+# Browser Loading Process
+
+## Introduction
+
+When we enter a website address (URL) into a web browser and press **Enter**, the webpage does not appear instantly. Behind the scenes, the browser performs several networking operations to locate the website, establish a secure connection, request the webpage, and receive the required data from the server.
+
+Each step depends on the successful completion of the previous one. Understanding this process helps us learn how the Internet and web browsers work together to deliver web pages quickly and securely.
+
+The basic flow is:
+
+```
+User enters URL
+        ↓
+DNS Resolution
+        ↓
+TCP Connection
+        ↓
+TLS Handshake (HTTPS)
+        ↓
+HTTP Request
+        ↓
+Server Processing
+        ↓
+HTTP Response
+        ↓
+Browser Receives HTML
+```
+
+---
+
+# Step 1: User Enters the URL
+
+The process begins when the user types a web address, such as:
+
+```
+https://shorterloop.com
+```
+
+The browser first analyzes the URL to identify:
+
+* The protocol (`https`)
+* The domain name (`shorterloop.com`)
+* The requested resource (`/`)
+
+At this stage, the browser knows **what website** the user wants to visit, but it does not yet know **where that website is located** on the Internet.
+
+---
+
+# Step 2: DNS Resolution
+
+Computers communicate using **IP addresses**, not domain names. Since humans find domain names easier to remember, the browser must convert the domain name into an IP address.
+
+This process is called **DNS (Domain Name System) Resolution**.
+
+For example:
+
+```
+shorterloop.com
+        ↓
+76.xx.xx.xx
+```
+
+The browser asks a DNS server:
+
+> "What is the IP address of shorterloop.com?"
+
+If the address is already stored in the browser or operating system cache, it is used immediately. Otherwise, the DNS server looks up the correct IP address and sends it back.
+
+Without DNS, users would have to remember numerical IP addresses instead of simple domain names.
+
+---
+
+# Step 3: TCP Connection
+
+Once the browser knows the server's IP address, it must establish a reliable connection with that server.
+
+This is done using the **Transmission Control Protocol (TCP)**.
+
+TCP uses a process called the **Three-Way Handshake** to ensure that both the client (browser) and the server are ready to communicate.
+
+The handshake consists of three messages:
+
+1. **SYN** – The browser requests to establish a connection.
+2. **SYN-ACK** – The server accepts the request and responds.
+3. **ACK** – The browser confirms the connection.
+
+After these three steps, a reliable communication channel is established.
+
+---
+
+# Step 4: TLS Handshake
+
+Most modern websites use **HTTPS**, which means the communication must be encrypted before any data is exchanged.
+
+This security is provided by **TLS (Transport Layer Security)**.
+
+During the TLS handshake:
+
+* The browser requests the server's digital certificate.
+* The server sends its certificate.
+* The browser verifies that the certificate is valid and trusted.
+* Both the browser and the server agree on encryption keys.
+
+Once this process is complete, all communication between the browser and the server is encrypted, protecting user data from being intercepted.
+
+---
+
+# Step 5: HTTP Request
+
+After the secure connection has been established, the browser sends an **HTTP request** to the server.
+
+A typical request looks like this:
+
+```
+GET /
+Host: shorterloop.com
+```
+
+The request tells the server:
+
+* Which webpage is being requested.
+* Which website the request is for.
+* Information about the browser through HTTP headers.
+
+The server receives this request and begins processing it.
+
+---
+
+# Step 6: Server Processing
+
+The web server receives the HTTP request and determines how to respond.
+
+Depending on the website, the server may:
+
+* Retrieve an HTML file.
+* Access a database.
+* Execute application code.
+* Generate dynamic content.
+* Check user authentication.
+
+After processing the request, the server prepares an HTTP response.
+
+---
+
+# Step 7: HTTP Response
+
+The server sends an HTTP response back to the browser.
+
+The response contains:
+
+* A status code (such as **200 OK** if the request was successful).
+* Response headers containing additional information.
+* The requested HTML document or other resources.
+
+Example:
+
+```
+HTTP/1.1 200 OK
+Content-Type: text/html
+```
+
+If the requested page does not exist, the server may return **404 Not Found**. If there is an internal problem, it may return **500 Internal Server Error**.
+
+---
+
+# Step 8: Browser Receives the HTML
+
+Once the browser receives the HTTP response, it begins reading the HTML document.
+
+The HTML provides the structure of the webpage and may contain references to additional resources such as CSS files, JavaScript files, images, and fonts.
+
+The browser then starts requesting these resources to continue building the webpage.
+
+At this point, the networking phase of loading the webpage is complete, and the browser is ready to continue rendering the page.
+
+---
+
+# Summary
+
+The process of loading a webpage involves multiple networking technologies working together. DNS converts the domain name into an IP address, TCP establishes a reliable connection, TLS secures the communication, HTTP transfers data between the browser and the server, and the server returns the requested webpage for the browser to display.
+
+Although this entire process usually takes only a fraction of a second, several important steps occur before the user sees the webpage on the screen.
+# Browser Loading Process
+
+## Introduction
+
+When we enter a website address (URL) into a web browser and press **Enter**, the webpage does not appear instantly. Behind the scenes, the browser performs several networking operations to locate the website, establish a secure connection, request the webpage, and receive the required data from the server.
+
+Each step depends on the successful completion of the previous one. Understanding this process helps us learn how the Internet and web browsers work together to deliver web pages quickly and securely.
+
+The basic flow is:
+
+```
+User enters URL
+        ↓
+DNS Resolution
+        ↓
+TCP Connection
+        ↓
+TLS Handshake (HTTPS)
+        ↓
+HTTP Request
+        ↓
+Server Processing
+        ↓
+HTTP Response
+        ↓
+Browser Receives HTML
+```
+
+---
+
+# Step 1: User Enters the URL
+
+The process begins when the user types a web address, such as:
+
+```
+https://shorterloop.com
+```
+
+The browser first analyzes the URL to identify:
+
+* The protocol (`https`)
+* The domain name (`shorterloop.com`)
+* The requested resource (`/`)
+
+At this stage, the browser knows **what website** the user wants to visit, but it does not yet know **where that website is located** on the Internet.
+
+---
+
+# Step 2: DNS Resolution
+
+Computers communicate using **IP addresses**, not domain names. Since humans find domain names easier to remember, the browser must convert the domain name into an IP address.
+
+This process is called **DNS (Domain Name System) Resolution**.
+
+For example:
+
+```
+shorterloop.com
+        ↓
+76.xx.xx.xx
+```
+
+The browser asks a DNS server:
+
+> "What is the IP address of shorterloop.com?"
+
+If the address is already stored in the browser or operating system cache, it is used immediately. Otherwise, the DNS server looks up the correct IP address and sends it back.
+
+Without DNS, users would have to remember numerical IP addresses instead of simple domain names.
+
+---
+
+# Step 3: TCP Connection
+
+Once the browser knows the server's IP address, it must establish a reliable connection with that server.
+
+This is done using the **Transmission Control Protocol (TCP)**.
+
+TCP uses a process called the **Three-Way Handshake** to ensure that both the client (browser) and the server are ready to communicate.
+
+The handshake consists of three messages:
+
+1. **SYN** – The browser requests to establish a connection.
+2. **SYN-ACK** – The server accepts the request and responds.
+3. **ACK** – The browser confirms the connection.
+
+After these three steps, a reliable communication channel is established.
+
+---
+
+# Step 4: TLS Handshake
+
+Most modern websites use **HTTPS**, which means the communication must be encrypted before any data is exchanged.
+
+This security is provided by **TLS (Transport Layer Security)**.
+
+During the TLS handshake:
+
+* The browser requests the server's digital certificate.
+* The server sends its certificate.
+* The browser verifies that the certificate is valid and trusted.
+* Both the browser and the server agree on encryption keys.
+
+Once this process is complete, all communication between the browser and the server is encrypted, protecting user data from being intercepted.
+
+---
+
+# Step 5: HTTP Request
+
+After the secure connection has been established, the browser sends an **HTTP request** to the server.
+
+A typical request looks like this:
+
+```
+GET /
+Host: shorterloop.com
+```
+
+The request tells the server:
+
+* Which webpage is being requested.
+* Which website the request is for.
+* Information about the browser through HTTP headers.
+
+The server receives this request and begins processing it.
+
+---
+
+# Step 6: Server Processing
+
+The web server receives the HTTP request and determines how to respond.
+
+Depending on the website, the server may:
+
+* Retrieve an HTML file.
+* Access a database.
+* Execute application code.
+* Generate dynamic content.
+* Check user authentication.
+
+After processing the request, the server prepares an HTTP response.
+
+---
+
+# Step 7: HTTP Response
+
+The server sends an HTTP response back to the browser.
+
+The response contains:
+
+* A status code (such as **200 OK** if the request was successful).
+* Response headers containing additional information.
+* The requested HTML document or other resources.
+
+Example:
+
+```
+HTTP/1.1 200 OK
+Content-Type: text/html
+```
+
+If the requested page does not exist, the server may return **404 Not Found**. If there is an internal problem, it may return **500 Internal Server Error**.
+
+---
+
+# Step 8: Browser Receives the HTML
+
+Once the browser receives the HTTP response, it begins reading the HTML document.
+
+The HTML provides the structure of the webpage and may contain references to additional resources such as CSS files, JavaScript files, images, and fonts.
+
+The browser then starts requesting these resources to continue building the webpage.
+
+At this point, the networking phase of loading the webpage is complete, and the browser is ready to continue rendering the page.
+
+---
+
+# Summary
+
+The process of loading a webpage involves multiple networking technologies working together. DNS converts the domain name into an IP address, TCP establishes a reliable connection, TLS secures the communication, HTTP transfers data between the browser and the server, and the server returns the requested webpage for the browser to display.
+
+Although this entire process usually takes only a fraction of a second, several important steps occur before the user sees the webpage on the screen.
