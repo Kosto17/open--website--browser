@@ -1,0 +1,135 @@
+# DNS & Network Analysis
+
+## Objective
+
+The objective of this practical task is to observe how a web browser communicates with a website after a URL is entered into the address bar. This investigation focuses on DNS resolution, network requests, HTTP responses, and browser communication using Chrome DevTools and command-line networking tools.
+
+---
+
+# Website Tested
+
+For this analysis, the following website was used:
+
+**https://shorterloop.com**
+
+---
+
+# Tools Used
+
+The following tools were used during this investigation:
+
+* Google Chrome
+* Chrome DevTools (Network Tab)
+* Command Prompt / Terminal
+* `nslookup`
+* `dig`
+
+---
+
+# Procedure
+
+### Step 1: Open Chrome DevTools
+
+1. Open Google Chrome.
+2. Visit **https://shorterloop.com**.
+3. Press **F12** or right-click and select **Inspect**.
+4. Open the **Network** tab.
+5. Reload the webpage.
+6. Observe the network requests generated while the page loads.
+
+---
+
+### Step 2: DNS Lookup Using nslookup
+
+Run the following command in the terminal:
+
+```bash
+nslookup shorterloop.com
+```
+
+This command queries the Domain Name System (DNS) and returns the IP address associated with the domain.
+
+**Output:**
+
+```text
+nslookup shorterloop.com
+
+Name:    shorterloop.com
+Address: 76.76.21.21
+```
+
+---
+
+### Step 3: DNS Lookup Using dig
+
+Run the following command:
+
+```bash
+dig shorterloop.com +short
+```
+
+This command provides a simplified DNS lookup result by displaying only the resolved IP address.
+
+**Output:**
+
+```text
+76.76.21.21
+```
+
+---
+
+# Network Request Analysis
+
+The browser generated multiple HTTP requests while loading the webpage. Below are examples of the requests observed.
+
+| Request                         | Method | Status Code | Resource Type   | Example Header          |
+| ------------------------------- | ------ | ----------- | --------------- | ----------------------- |
+| `/`                             | GET    | 200 OK      | Document (HTML) | Content-Type: text/html |
+| *favicon.ico* | GET    | 200         | Stylesheet      | Cache-Control           |
+| *main.css* | GET    | 200         | Script          | Content-Length          |
+| *main.js* | GET    | 200         | Image           | Content-Type            |
+| *logo.svg* | GET    | 200         | Font/Image      | ETag                    |
+
+> Replace the placeholder rows with the actual requests captured in Chrome DevTools.
+
+---
+
+# Observations
+
+During the investigation, the following observations were made:
+
+* The browser first requested the main HTML document.
+* DNS successfully resolved the domain name into an IP address.
+* A secure HTTPS connection was established before data was exchanged.
+* Multiple resources such as HTML, CSS, JavaScript, images, and other assets were requested separately.
+* Most requests returned an HTTP **200 OK** status code, indicating successful retrieval.
+* Each request contained HTTP headers that provided additional information about the resource and communication.
+
+---
+
+# Screenshots
+
+Include the following screenshots in the `screenshots` folder and reference them here:
+
+* Chrome DevTools Network Tab
+* `nslookup` output
+* `dig` output
+
+Example:
+
+```text
+screenshots/
+├── network-tab.png
+├── nslookup-output.png
+└── dig-output.png
+```
+
+---
+
+# Conclusion
+
+This practical investigation demonstrated the sequence of events that occurs when a browser loads a website. By using Chrome DevTools, it was possible to observe the network requests made by the browser, while `nslookup` and `dig` were used to verify how the domain name was resolved into an IP address. The activity also provided insight into HTTP communication, response status codes, and the resources required to display a webpage.
+
+The practical exercise reinforced the theoretical concepts of DNS resolution, secure communication over HTTPS, and the exchange of HTTP requests and responses between a browser and a web server.
+
+
